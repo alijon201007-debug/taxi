@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>TEZI — O'zbekiston Taxi Tizimi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0e1a;--bg2:#111827;--bg3:#1a2236;
+  --green:#00e676;--green2:#00c853;--green3:rgba(0,230,118,0.12);
+  --blue:#2979ff;--blue2:#1565c0;
+  --yellow:#ffd600;--red:#ff1744;--orange:#ff6d00;
+  --text:#f0f4ff;--text2:#8892aa;--text3:#4a5568;
+  --border:rgba(255,255,255,0.07);--card:rgba(255,255,255,0.04);
+  --radius:14px;
+}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ════════════════════════════════
+   LANDING PAGE
+════════════════════════════════ */
+#landing{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,230,118,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 80%,rgba(41,121,255,0.08) 0%,transparent 60%),
+    var(--bg);
+}
+.nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 48px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,14,26,0.85);backdrop-filter:blur(12px);
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;color:#000;
+}
+.logo-text{font-size:22px;font-weight:800;letter-spacing:-0.5px;}
+.logo-text span{color:var(--green);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;cursor:pointer;}
+.nav-links a:hover{color:var(--text);}
+.nav-btn{
+  padding:10px 22px;background:var(--green);color:#000;
+  font-weight:700;font-size:14px;border-radius:8px;cursor:pointer;
+  border:none;transition:all 0.2s;
+}
+.nav-btn:hover{background:var(--green2);transform:translateY(-1px);}
+
+/* HERO */
+.hero{text-align:center;padding:100px 24px 80px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green3);border:1px solid rgba(0,230,118,0.25);
+  padding:8px 18px;border-radius:100px;font-size:13px;
+  color:var(--green);font-weight:600;margin-bottom:28px;
+}
+.hero h1{
+  font-size:clamp(42px,6vw,80px);font-weight:900;
+  line-height:1.05;letter-spacing:-2px;
+  margin-bottom:24px;
+}
+.hero h1 .green{color:var(--green);}
+.hero h1 .dim{color:var(--text2);}
+.hero-sub{
+  font-size:18px;color:var(--text2);max-width:520px;
+  margin:0 auto 44px;line-height:1.7;font-weight:400;
+}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  padding:16px 36px;background:var(--green);color:#000;
+  font-weight:800;font-size:16px;border-radius:12px;cursor:pointer;
+  border:none;transition:all 0.2s;letter-spacing:-0.3px;
+}
+.btn-primary:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,230,118,0.3);}
+.btn-outline{
+  padding:16px 36px;background:transparent;color:var(--text);
+  font-weight:700;font-size:16px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--border);transition:all 0.2s;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.2);background:var(--card);}
+
+/* STATS */
+.stats{
+  display:flex;justify-content:center;gap:0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  margin:0;
+}
+.stat-item{
+  flex:1;max-width:220px;text-align:center;
+  padding:40px 20px;border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-size:42px;font-weight:900;letter-spacing:-2px;color:var(--green);}
+.stat-lbl{font-size:13px;color:var(--text2);margin-top:4px;font-weight:500;}
+
+/* FEATURES */
+.features{padding:80px 48px;max-width:1200px;margin:0 auto;}
+.section-label{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:14px;}
+.section-title{font-size:38px;font-weight:800;letter-spacing:-1px;margin-bottom:48px;max-width:500px;line-height:1.2;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  transition:all 0.2s;cursor:default;
+}
+.feature-card:hover{border-color:rgba(0,230,118,0.25);background:rgba(0,230,118,0.04);transform:translateY(-3px);}
+.feat-icon{font-size:32px;margin-bottom:14px;}
+.feat-title{font-size:17px;font-weight:700;margin-bottom:8px;}
+.feat-desc{font-size:14px;color:var(--text2);line-height:1.6;}
+
+/* ════════════════════════════════
+   DASHBOARD LAYOUT
+════════════════════════════════ */
+#dashboard,.dash-page{display:none;}
+#dashboard.active,.dash-page.active{display:flex;}
+
+.sidebar{
+  width:240px;min-height:100vh;flex-shrink:0;
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;left:0;top:0;bottom:0;z-index:50;
+}
+.sidebar-logo{
+  padding:22px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.sidebar-logo .logo-icon{width:32px;height:32px;font-size:16px;}
+.sidebar-logo .logo-text{font-size:18px;}
+.sidebar-nav{flex:1;padding:12px 0;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 20px;cursor:pointer;
+  font-size:14px;font-weight:500;color:var(--text2);
+  transition:all 0.15s;border-radius:0;position:relative;
+}
+.nav-item:hover{background:var(--card);color:var(--text);}
+.nav-item.active{
+  color:var(--green);background:var(--green3);
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--green);border-radius:0 3px 3px 0;
+}
+.nav-icon{font-size:18px;width:20px;text-align:center;}
+.nav-badge{
+  margin-left:auto;background:var(--red);color:#fff;
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px;
+}
+.sidebar-bottom{padding:16px 20px;border-top:1px solid var(--border);}
+.admin-info{display:flex;align-items:center;gap:10px;}
+.admin-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#000;flex-shrink:0;
+}
+.admin-name{font-size:13px;font-weight:600;}
+.admin-role{font-size:11px;color:var(--text2);}
+
+.main-content{
+  margin-left:240px;flex:1;min-height:100vh;
+  background:var(--bg);
+}
+.top-header{
+  padding:18px 32px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg);position:sticky;top:0;z-index:40;
+}
+.page-title-h{font-size:20px;font-weight:700;}
+.header-right{display:flex;align-items:center;gap:16px;}
+.notif-btn{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:18px;position:relative;
+}
+.notif-dot{
+  position:absolute;top:6px;right:6px;
+  width:8px;height:8px;background:var(--red);border-radius:50%;
+}
+.content-area{padding:28px 32px;}
+
+/* CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:28px;}
+.kpi-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;
+}
+.kpi-label{font-size:12px;color:var(--text2);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px;}
+.kpi-value{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;}
+.kpi-change{font-size:13px;font-weight:500;}
+.kpi-change.up{color:var(--green);}
+.kpi-change.down{color:var(--red);}
+.kpi-icon{float:right;font-size:28px;margin-top:-38px;}
+
+/* TABLE */
+.table-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:20px;
+}
+.table-header{
+  padding:18px 22px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.table-title{font-size:15px;font-weight:700;}
+.table-actions{display:flex;gap:8px;}
+.btn-sm{
+  padding:7px 14px;border-radius:7px;font-size:13px;
+  font-weight:600;cursor:pointer;border:none;transition:all 0.15s;
+}
+.btn-green{background:var(--green);color:#000;}
+.btn-green:hover{background:var(--green2);}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{background:rgba(255,255,255,0.08);}
+table{width:100%;border-collapse:collapse;}
+th{
+  padding:12px 18px;text-align:left;font-size:12px;
+  color:var(--text2);font-weight:600;letter-spacing:0.5px;
+  text-transform:uppercase;border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+td{padding:14px 18px;font-size:14px;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:100px;font-size:12px;font-weight:600;
+}
+.badge-green{background:rgba(0,230,118,0.15);color:var(--green);}
+.badge-yellow{background:rgba(255,214,0,0.15);color:var(--yellow);}
+.badge-red{background:rgba(255,23,68,0.15);color:var(--red);}
+.badge-blue{background:rgba(41,121,255,0.15);color:#64b5f6;}
+.badge-gray{background:rgba(255,255,255,0.08);color:var(--text2);}
+
+/* MAP */
+.map-container{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);height:380px;position:relative;overflow:hidden;
+  margin-bottom:20px;
+}
+#mapCanvas{width:100%;height:100%;display:block;}
+.map-overlay{
+  position:absolute;top:14px;left:14px;
+  background:rgba(10,14,26,0.9);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:10px;
+  padding:12px 16px;
+}
+.map-stat{font-size:12px;color:var(--text2);margin-bottom:4px;}
+.map-stat b{color:var(--green);}
+
+/* GRID 2 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+
+/* CHART */
+.chart-wrap{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+}
+.chart-title{font-size:14px;font-weight:700;margin-bottom:16px;}
+#revenueChart{width:100%;height:160px;}
+
+/* DRIVER CARD */
+.driver-list{display:flex;flex-direction:column;gap:0;}
+.driver-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.driver-row:last-child{border-bottom:none;}
+.d-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#1a3a5c,#2979ff);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;flex-shrink:0;
+}
+.d-name{font-size:14px;font-weight:600;}
+.d-car{font-size:12px;color:var(--text2);}
+.d-rating{margin-left:auto;font-size:13px;color:var(--yellow);font-weight:700;}
+.d-status{margin-left:8px;}
+
+/* ORDER FORM */
+.order-form{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px;max-width:560px;
+}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:7px;display:block;}
+.form-input{
+  width:100%;padding:12px 14px;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text);border-radius:9px;font-size:14px;
+  font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;
+}
+.form-input:focus{border-color:var(--green);}
+.form-select{
+  width:100%;padding:12px 14px;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text);border-radius:9px;font-size:14px;
+  font-family:'Inter',sans-serif;outline:none;cursor:pointer;
+}
+.fare-box{
+  background:var(--green3);border:1px solid rgba(0,230,118,0.25);
+  border-radius:10px;padding:16px;margin-top:16px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.fare-label{font-size:13px;color:var(--text2);}
+.fare-value{font-size:28px;font-weight:800;color:var(--green);}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;right:28px;
+  background:var(--bg2);border:1px solid var(--green);
+  color:var(--text);padding:14px 22px;border-radius:12px;
+  font-size:14px;font-weight:600;z-index:9999;
+  transform:translateY(80px);opacity:0;transition:all 0.3s;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);
+  z-index:200;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.show{display:flex;}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:18px;padding:28px;width:100%;max-width:460px;
+  position:relative;
+}
+.modal h3{font-size:20px;font-weight:800;margin-bottom:20px;}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;
+}
+
+@media(max-width:768px){
+  .sidebar{width:60px;}
+  .sidebar .nav-item span,.sidebar-logo .logo-text,.admin-name,.admin-role,.nav-badge{display:none;}
+  .main-content{margin-left:60px;}
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .stats{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <h3 id="modalTitle">Modal</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════ -->
+<div class="page active" id="landing">
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-icon">T</div>
+      <div class="logo-text"><span>TEZI</span></div>
+    </div>
+    <div class="nav-links">
+      <a>Imkoniyatlar</a>
+      <a>Narxlar</a>
+      <a>Aloqa</a>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-outline" style="padding:10px 20px;font-size:14px;" onclick="showDash('orders')">Kirish</button>
+      <button class="nav-btn" onclick="showDash('orders')">Boshlash →</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">🚕 O'zbekistonning eng yaxshi taxi tizimi</div>
+    <h1>
+      Taxi biznesingizni<br>
+      <span class="green">raqamlashtiring</span><br>
+      <span class="dim">bugundan</span>
+    </h1>
+    <p class="hero-sub">Haydovchilar, buyurtmalar, to'lovlar va statistika — hammasi bir joyda. Yandex emas — o'zimizniki!</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showDash('orders')">Admin panelni ko'ring →</button>
+      <button class="btn-outline" onclick="showDash('new-order')">Buyurtma berish</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num" id="ctr1">0</div><div class="stat-lbl">Kunlik buyurtmalar</div></div>
+    <div class="stat-item"><div class="stat-num" id="ctr2">0</div><div class="stat-lbl">Faol haydovchilar</div></div>
+    <div class="stat-item"><div class="stat-num" id="ctr3">0</div><div class="stat-lbl">Mijozlar bazasi</div></div>
+    <div class="stat-item"><div class="stat-num" id="ctr4">0</div><div class="stat-lbl">Viloyatlar</div></div>
+  </div>
+
+  <div class="features">
+    <div class="section-label">Imkoniyatlar</div>
+    <div class="section-title">Biznesingiz uchun kerak bo'lgan hamma narsa</div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feat-icon">🗺️</div><div class="feat-title">Jonli xarita</div><div class="feat-desc">Barcha haydovchilarni real vaqtda kuzating. Buyurtmani eng yaqin haydovchiga yuboring.</div></div>
+      <div class="feature-card"><div class="feat-icon">💰</div><div class="feat-title">Avtomatik narx</div><div class="feat-desc">Masofa, vaqt va zona asosida narx avtomatik hisoblanadi. Qo'shimcha chegirma tizimlari.</div></div>
+      <div class="feature-card"><div class="feat-icon">📊</div><div class="feat-title">To'liq statistika</div><div class="feat-desc">Kunlik, haftalik, oylik daromad. Eng yaxshi haydovchilar va marshrutlar tahlili.</div></div>
+      <div class="feature-card"><div class="feat-icon">🚗</div><div class="feat-title">Haydovchi ilovasi</div><div class="feat-desc">Haydovchilar telefonda buyurtma oladi, rad etadi, online/offline rejimiga o'tadi.</div></div>
+      <div class="feature-card"><div class="feat-icon">👤</div><div class="feat-title">Mijoz ilovasi</div><div class="feat-desc">Mijoz joylashuvini kiritadi, narxni ko'radi, haydovchini kuzatadi va baho beradi.</div></div>
+      <div class="feature-card"><div class="feat-icon">💳</div><div class="feat-title">To'lov tizimlari</div><div class="feat-desc">Naqd, Payme, Click, Uzum Bank — barcha O'zbek to'lov tizimlari ulangan.</div></div>
+      <div class="feature-card"><div class="feat-icon">⭐</div><div class="feat-title">Reyting tizimi</div><div class="feat-desc">Mijozlar haydovchiga baho beradi. Past baholik haydovchilar avtomatik ogohlantirish oladi.</div></div>
+      <div class="feature-card"><div class="feat-icon">📱</div><div class="feat-title">SMS / Telegram</div><div class="feat-desc">Buyurtma tasdiqlash, haydovchi kelmasa ogohlantirish — avtomatik xabarlar.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════ -->
+<div class="page" id="dashboard">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">T</div>
+      <div class="logo-text"><span>TEZI</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="switchTab('orders',this)"><span class="nav-icon">📋</span><span>Buyurtmalar</span><span class="nav-badge" id="ordBadge">4</span></div>
+      <div class="nav-item" onclick="switchTab('map',this)"><span class="nav-icon">🗺️</span><span>Xarita</span></div>
+      <div class="nav-item" onclick="switchTab('drivers',this)"><span class="nav-icon">🚗</span><span>Haydovchilar</span></div>
+      <div class="nav-item" onclick="switchTab('stats',this)"><span class="nav-icon">📊</span><span>Statistika</span></div>
+      <div class="nav-item" onclick="switchTab('new-order',this)"><span class="nav-icon">➕</span><span>Yangi buyurtma</span></div>
+      <div class="nav-item" onclick="switchTab('settings',this)"><span class="nav-icon">⚙️</span><span>Sozlamalar</span></div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="admin-info">
+        <div class="admin-avatar">A</div>
+        <div><div class="admin-name">Alijon</div><div class="admin-role">Super Admin • QDB 🐺</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <!-- ORDERS TAB -->
+    <div class="dash-page active" id="tab-orders">
+      <div class="top-header">
+        <div class="page-title-h">📋 Buyurtmalar</div>
+        <div class="header-right">
+          <div class="notif-btn">🔔<div class="notif-dot"></div></div>
+          <button class="btn-sm btn-green" onclick="showDash('new-order')">+ Yangi buyurtma</button>
+          <button class="btn-sm btn-ghost" onclick="showPage('landing')">← Chiqish</button>
+        </div>
+      </div>
+      <div class="content-area">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Bugungi buyurtmalar</div><div class="kpi-value" style="color:var(--green)" id="kpi1">248</div><div class="kpi-icon">📋</div><div class="kpi-change up">↑ 12% kecha nisbatan</div></div>
+          <div class="kpi-card"><div class="kpi-label">Faol buyurtmalar</div><div class="kpi-value" style="color:var(--yellow)" id="kpi2">18</div><div class="kpi-icon">🔄</div><div class="kpi-change up">↑ 3 ta yangi</div></div>
+          <div class="kpi-card"><div class="kpi-label">Bugungi daromad</div><div class="kpi-value" style="color:var(--blue)" id="kpi3">4.2M</div><div class="kpi-icon">💰</div><div class="kpi-change up">↑ 8% o'sish</div></div>
+          <div class="kpi-card"><div class="kpi-label">Bekor qilingan</div><div class="kpi-value" style="color:var(--red)" id="kpi4">7</div><div class="kpi-icon">❌</div><div class="kpi-change down">↓ 2.8% kamaydi</div></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">So'nggi buyurtmalar</div>
+            <div class="table-actions">
+              <button class="btn-sm btn-ghost" onclick="refreshOrders()">🔄 Yangilash</button>
+              <button class="btn-sm btn-green" onclick="exportData()">⬇ Export</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="ordersTable">
+              <thead><tr>
+                <th>#ID</th><th>Mijoz</th><th>Qayerdan</th><th>Qayerga</th>
+                <th>Haydovchi</th><th>Narx</th><th>Holat</th><th>Amal</th>
+              </tr></thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP TAB -->
+    <div class="dash-page" id="tab-map">
+      <div class="top-header"><div class="page-title-h">🗺️ Jonli Xarita</div></div>
+      <div class="content-area">
+        <div class="map-container">
+          <canvas id="mapCanvas"></canvas>
+          <div class="map-overlay">
+            <div class="map-stat">Faol haydovchilar: <b id="mapDrivers">23</b></div>
+            <div class="map-stat">Kutayotgan buyurtmalar: <b id="mapOrders">4</b></div>
+            <div class="map-stat">O'rtacha kutish: <b>3.2 min</b></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="chart-wrap">
+            <div class="chart-title">Soatlik buyurtmalar</div>
+            <canvas id="revenueChart"></canvas>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title">Top shaharlar</div>
+            <div id="cityStats"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRIVERS TAB -->
+    <div class="dash-page" id="tab-drivers">
+      <div class="top-header">
+        <div class="page-title-h">🚗 Haydovchilar</div>
+        <div class="header-right">
+          <button class="btn-sm btn-green" onclick="addDriver()">+ Haydovchi qo'shish</button>
+        </div>
+      </div>
+      <div class="content-area">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Jami haydovchilar</div><div class="kpi-value" style="color:var(--green)">142</div><div class="kpi-icon">👤</div></div>
+          <div class="kpi-card"><div class="kpi-label">Online</div><div class="kpi-value" style="color:var(--yellow)">38</div><div class="kpi-icon">🟢</div></div>
+          <div class="kpi-card"><div class="kpi-label">Buyurtmada</div><div class="kpi-value" style="color:var(--blue)">22</div><div class="kpi-icon">🚕</div></div>
+          <div class="kpi-card"><div class="kpi-label">O'rtacha reyting</div><div class="kpi-value" style="color:var(--yellow)">4.7⭐</div><div class="kpi-icon">⭐</div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><div class="table-title">Haydovchilar ro'yxati</div></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>#</th><th>Ism</th><th>Telefon</th><th>Mashina</th><th>Reyting</th><th>Bugungi ish</th><th>Holat</th><th>Amal</th></tr></thead>
+              <tbody id="driversBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS TAB -->
+    <div class="dash-page" id="tab-stats">
+      <div class="top-header"><div class="page-title-h">📊 Statistika</div></div>
+      <div class="content-area">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Bu oy daromad</div><div class="kpi-value" style="color:var(--green)">142M</div><div class="kpi-icon">💵</div><div class="kpi-change up">↑ 18% o'tgan oyga</div></div>
+          <div class="kpi-card"><div class="kpi-label">Bu oy buyurtmalar</div><div class="kpi-value" style="color:var(--blue)">6,840</div><div class="kpi-icon">📋</div><div class="kpi-change up">↑ 23% o'sish</div></div>
+          <div class="kpi-card"><div class="kpi-label">O'rtacha chek</div><div class="kpi-value" style="color:var(--yellow)">20.7K</div><div class="kpi-icon">🧾</div><div class="kpi-change up">↑ 5% o'sish</div></div>
+          <div class="kpi-card"><div class="kpi-label">Yangi mijozlar</div><div class="kpi-value" style="color:var(--orange)">892</div><div class="kpi-icon">👥</div><div class="kpi-change up">↑ 31% o'sish</div></div>
+        </div>
+        <div class="grid3">
+          <div class="chart-wrap">
+            <div class="chart-title">Oylik daromad (so'm)</div>
+            <canvas id="monthlyChart" height="200"></canvas>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title">To'lov usullari</div>
+            <canvas id="payChart" height="200"></canvas>
+          </div>
+        </div>
+        <div class="table-card" style="margin-top:16px;">
+          <div class="table-header"><div class="table-title">Top 5 haydovchi (bu oy)</div></div>
+          <table>
+            <thead><tr><th>O'rin</th><th>Ism</th><th>Buyurtmalar</th><th>Daromad</th><th>Reyting</th></tr></thead>
+            <tbody id="topDrivers"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW ORDER TAB -->
+    <div class="dash-page" id="tab-new-order">
+      <div class="top-header"><div class="page-title-h">➕ Yangi Buyurtma</div></div>
+      <div class="content-area">
+        <div class="grid2">
+          <div class="order-form">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:20px;">Buyurtma ma'lumotlari</h3>
+            <div class="form-group">
+              <label class="form-label">Mijoz ismi</label>
+              <input class="form-input" id="custName" placeholder="Ism familiya" type="text"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefon raqam</label>
+              <input class="form-input" id="custPhone" placeholder="+998 90 123 45 67" type="text"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📍 Qayerdan</label>
+              <input class="form-input" id="fromAddr" placeholder="Manzil yoki ko'cha nomi" type="text"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🏁 Qayerga</label>
+              <input class="form-input" id="toAddr" placeholder="Boradigan manzil" type="text"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Taxi turi</label>
+              <select class="form-select" id="taxiType" onchange="calcFare()">
+                <option value="1">🚕 Standart (Nexia, Malibu)</option>
+                <option value="1.4">🚙 Komfort (Tracker, Equinox)</option>
+                <option value="2">⭐ Premium (Camry, Lacetti)</option>
+                <option value="0.8">🚐 Minivan (Cobalt 7)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">To'lov usuli</label>
+              <select class="form-select" id="payMethod">
+                <option>💵 Naqd pul</option>
+                <option>📱 Payme</option>
+                <option>📱 Click</option>
+                <option>🏦 Uzum Bank</option>
+              </select>
+            </div>
+            <div class="fare-box">
+              <div><div class="fare-label">Taxminiy narx</div><div class="fare-value" id="fareDisplay">18,000 so'm</div></div>
+              <div style="text-align:right;"><div class="fare-label">Masofa</div><div style="font-size:18px;font-weight:700;color:var(--text2)" id="distDisplay">~4.5 km</div></div>
+            </div>
+            <button class="btn-primary" style="width:100%;margin-top:16px;padding:14px;" onclick="submitOrder()">🚕 Haydovchi chaqirish</button>
+          </div>
+          <div>
+            <div class="chart-wrap" style="margin-bottom:16px;">
+              <div class="chart-title">Yaqin haydovchilar</div>
+              <div class="driver-list" id="nearDrivers"></div>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-title">Narx tuzilishi</div>
+              <div id="priceBreakdown"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="dash-page" id="tab-settings">
+      <div class="top-header"><div class="page-title-h">⚙️ Sozlamalar</div></div>
+      <div class="content-area">
+        <div class="order-form" style="max-width:600px;">
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:20px;">Tizim sozlamalari</h3>
+          <div class="form-group"><label class="form-label">Kompaniya nomi</label><input class="form-input" value="TEZI Taxi" type="text"/></div>
+          <div class="form-group"><label class="form-label">Boshlang'ich narx (so'm)</label><input class="form-input" value="5000" type="number"/></div>
+          <div class="form-group"><label class="form-label">1 km narxi (so'm)</label><input class="form-input" value="2500" type="number"/></div>
+          <div class="form-group"><label class="form-label">Komisyon % (haydovchidan)</label><input class="form-input" value="15" type="number"/></div>
+          <div class="form-group"><label class="form-label">SMS xabar matni</label><textarea class="form-input" rows="3">Assalomu alaykum! Sizning buyurtmangiz qabul qilindi. Haydovchi: {driver_name}, mashina: {car}. Kutish: ~{time} daqiqa.</textarea></div>
+          <button class="btn-primary" style="width:100%;padding:14px;margin-top:8px;" onclick="showToast('✅ Sozlamalar saqlandi!')">💾 Saqlash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════
+const CITIES=['Toshkent','Samarqand','Buxoro','Namangan','Andijon','Qashqadaryo','Farg\'ona','Xorazm'];
+const NAMES=['Akbar','Jasur','Sherzod','Bobur','Temur','Sardor','Ulugbek','Doniyor','Mansur','Alisher'];
+const SURNAMES=['Karimov','Rahimov','Yusupov','Mirzayev','Toshmatov','Normatov','Xasanov','Qodirov'];
+const CARS=['Nexia 3','Malibu','Cobalt','Lacetti','Captiva','Tracker','Equinox','Camry'];
+const PLATES=['01A','10B','22C','40D','55F','60G','75H','80J'];
+const STREETS_FROM=['Chilonzor 5','Yunusobod 4','Mirzo Ulugbek 12','Sergeli 8','Yakkasaroy','Shayxontohur','Olmazor 3','Uchtepa 7'];
+const STREETS_TO=['Aeroport','Markaziy bazar','Ibn Sino ko\'chasi','Bekat','Shodlik plaza','Poytaxt BC','Yangi Uzbekiston','Hamidov ko\'chasi'];
+
+function rnd(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function rndInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function fmtNum(n){return n.toLocaleString('uz-UZ');}
+
+// Generate drivers
+const DRIVERS=Array.from({length:18},(_,i)=>({
+  id:i+1,
+  name:`${rnd(NAMES)} ${rnd(SURNAMES)}`,
+  phone:`+998 ${rndInt(90,99)} ${rndInt(100,999)} ${rndInt(10,99)} ${rndInt(10,99)}`,
+  car:`${rnd(CARS)}`,
+  plate:`${rnd(PLATES)} ${rndInt(100,999)} AA`,
+  rating:(4.0+Math.random()*0.9).toFixed(1),
+  rides:rndInt(180,620),
+  today:rndInt(8,24),
+  income:rndInt(80000,280000),
+  status:['online','busy','offline'][rndInt(0,2)],
+  x:Math.random(),y:Math.random(),
+}));
+
+// Generate orders
+let ORDERS=Array.from({length:20},(_,i)=>({
+  id:`TZ-${1000+i}`,
+  customer:`${rnd(NAMES)} ${rnd(SURNAMES)[0]}.`,
+  from:rnd(STREETS_FROM),
+  to:rnd(STREETS_TO),
+  driver:rnd(NAMES),
+  price:rndInt(12,65)*1000,
+  status:['active','active','active','active','completed','completed','completed','completed','completed','cancelled'][rndInt(0,9)],
+  time:`${rndInt(0,23).toString().padStart(2,'0')}:${rndInt(0,59).toString().padStart(2,'0')}`,
+}));
+
+// ══════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showDash(tab){
+  showPage('dashboard');
+  switchTab(tab, document.querySelector(`[onclick*="'${tab}'"]`));
+}
+
+function switchTab(tab, el){
+  document.querySelectorAll('.dash-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('tab-'+tab);
+  if(pg) pg.classList.add('active');
+  if(el) el.classList.add('active');
+
+  if(tab==='map') initMap();
+  if(tab==='drivers') renderDrivers();
+  if(tab==='stats') renderStats();
+  if(tab==='orders') renderOrders();
+  if(tab==='new-order') renderNewOrder();
+}
+
+// ══════════════════════════════════════
+//  ORDERS
+// ══════════════════════════════════════
+function renderOrders(){
+  const tb=document.getElementById('ordersBody');
+  tb.innerHTML=ORDERS.slice(0,15).map(o=>`
+    <tr>
+      <td><b style="color:var(--green)">${o.id}</b></td>
+      <td>${o.customer}</td>
+      <td style="color:var(--text2)">${o.from}</td>
+      <td style="color:var(--text2)">${o.to}</td>
+      <td>${o.driver}</td>
+      <td><b>${fmtNum(o.price)} so'm</b></td>
+      <td>${statusBadge(o.status)}</td>
+      <td>
+        <button class="btn-sm btn-ghost" style="font-size:12px" onclick="viewOrder('${o.id}')">Ko'rish</button>
+        ${o.status==='active'?`<button class="btn-sm" style="background:rgba(255,23,68,0.15);color:var(--red);font-size:12px;margin-left:4px" onclick="cancelOrder('${o.id}')">Bekor</button>`:''}
+      </td>
+    </tr>`).join('');
+  document.getElementById('ordBadge').textContent=ORDERS.filter(o=>o.status==='active').length;
+}
+
+function statusBadge(s){
+  if(s==='active') return '<span class="badge badge-yellow">🔄 Faol</span>';
+  if(s==='completed') return '<span class="badge badge-green">✅ Bajarildi</span>';
+  return '<span class="badge badge-red">❌ Bekor</span>';
+}
+
+function refreshOrders(){
+  ORDERS.unshift({
+    id:`TZ-${1200+rndInt(1,99)}`,
+    customer:`${rnd(NAMES)} ${rnd(SURNAMES)[0]}.`,
+    from:rnd(STREETS_FROM), to:rnd(STREETS_TO),
+    driver:rnd(NAMES), price:rndInt(12,65)*1000,
+    status:'active', time:new Date().toTimeString().slice(0,5),
+  });
+  renderOrders();
+  showToast('🔄 Yangilandi! Yangi buyurtma keldi.');
+}
+
+function cancelOrder(id){
+  const o=ORDERS.find(x=>x.id===id);
+  if(o){o.status='cancelled';renderOrders();showToast('❌ Buyurtma bekor qilindi: '+id);}
+}
+
+function viewOrder(id){
+  const o=ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  openModal('Buyurtma: '+o.id,`
+    <div style="display:grid;gap:10px;">
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--bg3);border-radius:8px;">
+        <span style="color:var(--text2)">Mijoz</span><b>${o.customer}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--bg3);border-radius:8px;">
+        <span style="color:var(--text2)">Qayerdan</span><b>${o.from}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--bg3);border-radius:8px;">
+        <span style="color:var(--text2)">Qayerga</span><b>${o.to}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--bg3);border-radius:8px;">
+        <span style="color:var(--text2)">Haydovchi</span><b>${o.driver}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--green3);border-radius:8px;border:1px solid rgba(0,230,118,0.2)">
+        <span style="color:var(--text2)">Narx</span><b style="color:var(--green);font-size:20px">${fmtNum(o.price)} so'm</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--bg3);border-radius:8px;">
+        <span style="color:var(--text2)">Holat</span>${statusBadge(o.status)}
+      </div>
+    </div>
+  `);
+}
+
+function exportData(){showToast('📊 Ma\'lumotlar Excel ga eksport qilindi!');}
+
+// ══════════════════════════════════════
+//  MAP
+// ══════════════════════════════════════
+let mapAnim;
+function initMap(){
+  const cv=document.getElementById('mapCanvas');
+  const ctx=cv.getContext('2d');
+  cv.width=cv.offsetWidth; cv.height=cv.offsetHeight;
+  const W=cv.width, H=cv.height;
+
+  if(mapAnim) cancelAnimationFrame(mapAnim);
+
+  // Move drivers
+  DRIVERS.forEach(d=>{
+    d.vx=(Math.random()-0.5)*0.002;
+    d.vy=(Math.random()-0.5)*0.002;
+  });
+
+  function drawMap(){
+    ctx.clearRect(0,0,W,H);
+
+    // Grid
+    ctx.strokeStyle='rgba(255,255,255,0.04)';
+    ctx.lineWidth=1;
+    for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    // Roads
+    ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=3;
+    [[0,H/2,W,H/2],[W/2,0,W/2,H],[0,H/3,W,H*2/3],[W/3,0,W*2/3,H]].forEach(([x1,y1,x2,y2])=>{
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    });
+
+    // City zones
+    const zones=[
+      {x:0.2,y:0.25,r:70,name:'Toshkent',col:'rgba(0,230,118,0.06)'},
+      {x:0.55,y:0.4,r:55,name:'Samarqand',col:'rgba(41,121,255,0.06)'},
+      {x:0.75,y:0.7,r:45,name:'Qashqadaryo',col:'rgba(255,214,0,0.06)'},
+      {x:0.35,y:0.7,r:50,name:'Buxoro',col:'rgba(255,109,0,0.06)'},
+    ];
+    zones.forEach(z=>{
+      ctx.beginPath();ctx.arc(z.x*W,z.y*H,z.r,0,Math.PI*2);
+      ctx.fillStyle=z.col;ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Inter';
+      ctx.textAlign='center';ctx.fillText(z.name,z.x*W,(z.y*H)+z.r+14);
+    });
+
+    // Move & draw drivers
+    DRIVERS.forEach(d=>{
+      d.x=Math.max(0.05,Math.min(0.95,d.x+d.vx));
+      d.y=Math.max(0.05,Math.min(0.95,d.y+d.vy));
+      if(Math.random()<0.02){d.vx=(Math.random()-0.5)*0.003;d.vy=(Math.random()-0.5)*0.003;}
+
+      const cx=d.x*W, cy=d.y*H;
+      const col=d.status==='online'?'#00e676':d.status==='busy'?'#ffd600':'#546e7a';
+
+      // Glow
+      const g=ctx.createRadialGradient(cx,cy,2,cx,cy,16);
+      g.addColorStop(0,col+'88');g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,16,0,Math.PI*2);ctx.fill();
+
+      // Car icon
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#000';ctx.font='8px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('🚕',cx,cy);
+    });
+
+    // Waiting orders (pulsing)
+    const waitingOrders=ORDERS.filter(o=>o.status==='active').slice(0,5);
+    waitingOrders.forEach((_,i)=>{
+      const wx=0.3*W+i*40, wy=0.5*H;
+      const pulse=0.5+0.5*Math.sin(Date.now()/400+i);
+      ctx.beginPath();ctx.arc(wx,wy,8+pulse*6,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,214,0,${0.15*pulse})`;ctx.fill();
+      ctx.beginPath();ctx.arc(wx,wy,6,0,Math.PI*2);
+      ctx.fillStyle='#ffd600';ctx.fill();
+    });
+
+    mapAnim=requestAnimationFrame(drawMap);
+  }
+  drawMap();
+}
+
+// ══════════════════════════════════════
+//  DRIVERS
+// ══════════════════════════════════════
+function renderDrivers(){
+  const tb=document.getElementById('driversBody');
+  tb.innerHTML=DRIVERS.map((d,i)=>`
+    <tr>
+      <td><b>${i+1}</b></td>
+      <td><div style="display:flex;align-items:center;gap:8px;">
+        <div class="d-avatar">${d.name[0]}</div>
+        <div><div style="font-weight:600">${d.name}</div><div style="font-size:12px;color:var(--text2)">${d.plate}</div></div>
+      </div></td>
+      <td style="color:var(--text2)">${d.phone}</td>
+      <td>${d.car}</td>
+      <td><span style="color:var(--yellow)">⭐ ${d.rating}</span></td>
+      <td><b>${d.today}</b> ta · <span style="color:var(--green)">${fmtNum(d.income)} so'm</span></td>
+      <td>${driverBadge(d.status)}</td>
+      <td>
+        <button class="btn-sm btn-ghost" style="font-size:12px" onclick="callDriver('${d.name}')">📞</button>
+        <button class="btn-sm btn-ghost" style="font-size:12px;margin-left:4px" onclick="blockDriver('${d.name}')">🚫</button>
+      </td>
+    </tr>`).join('');
+}
+
+function driverBadge(s){
+  if(s==='online') return '<span class="badge badge-green">🟢 Online</span>';
+  if(s==='busy')   return '<span class="badge badge-yellow">🟡 Buyurtmada</span>';
+  return '<span class="badge badge-gray">⚫ Offline</span>';
+}
+
+function callDriver(n){showToast(`📞 ${n} ga qo'ng'iroq qilinmoqda...`);}
+function blockDriver(n){showToast(`🚫 ${n} bloklandi!`);}
+function addDriver(){
+  openModal('Yangi haydovchi qo\'shish',`
+    <div style="display:grid;gap:12px;">
+      <input class="form-input" placeholder="Ism familiya" type="text"/>
+      <input class="form-input" placeholder="Telefon raqam" type="text"/>
+      <input class="form-input" placeholder="Mashina rusumi" type="text"/>
+      <input class="form-input" placeholder="Davlat raqami" type="text"/>
+      <button class="btn-primary" style="width:100%;padding:12px" onclick="closeModal();showToast('✅ Haydovchi qo\'shildi!')">Qo'shish</button>
+    </div>
+  `);
+}
+
+// ══════════════════════════════════════
+//  STATS CHARTS
+// ══════════════════════════════════════
+function renderStats(){
+  // Monthly chart
+  const mc=document.getElementById('monthlyChart');
+  const mctx=mc.getContext('2d');
+  mc.width=mc.offsetWidth;mc.height=200;
+  const W=mc.width,H=200;
+  const months=['Yan','Fev','Mar','Apr','May','Iyn','Iyl','Avg','Sen','Okt','Noy','Dek'];
+  const vals=[85,92,78,105,120,98,135,142,118,155,168,142];
+  const max=Math.max(...vals);
+  mctx.clearRect(0,0,W,H);
+  const bw=(W-40)/(months.length*1.5);
+  months.forEach((m,i)=>{
+    const bx=20+i*(W-40)/months.length;
+    const bh=(vals[i]/max)*(H-40);
+    const by=H-30-bh;
+    const g=mctx.createLinearGradient(0,by,0,H-30);
+    g.addColorStop(0,'#00e676');g.addColorStop(1,'rgba(0,230,118,0.1)');
+    mctx.fillStyle=g;
+    mctx.beginPath();
+    mctx.roundRect(bx,by,bw,bh,3);
+    mctx.fill();
+    mctx.fillStyle='rgba(255,255,255,0.4)';
+    mctx.font='10px Inter';mctx.textAlign='center';
+    mctx.fillText(m,bx+bw/2,H-10);
+  });
+
+  // Top drivers
+  const topD=document.getElementById('topDrivers');
+  const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
+  topD.innerHTML=DRIVERS.sort((a,b)=>b.rides-a.rides).slice(0,5).map((d,i)=>`
+    <tr>
+      <td>${medals[i]}</td>
+      <td><b>${d.name}</b></td>
+      <td>${d.rides}</td>
+      <td style="color:var(--green)"><b>${fmtNum(d.income*30)} so'm</b></td>
+      <td style="color:var(--yellow)">⭐ ${d.rating}</td>
+    </tr>`).join('');
+
+  // City stats
+  const cs=document.getElementById('cityStats');
+  const cityData=[{n:'Toshkent',v:45},{n:'Samarqand',v:18},{n:'Namangan',v:12},{n:'Qashqadaryo',v:10},{n:'Buxoro',v:8},{n:'Boshqalar',v:7}];
+  cs.innerHTML=cityData.map(c=>`
+    <div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;">
+        <span>${c.n}</span><span style="color:var(--green);font-weight:600">${c.v}%</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:6px;">
+        <div style="width:${c.v}%;background:var(--green);height:6px;border-radius:4px;transition:width 0.8s"></div>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════
+//  NEW ORDER
+// ══════════════════════════════════════
+function renderNewOrder(){
+  // Near drivers
+  const nd=document.getElementById('nearDrivers');
+  nd.innerHTML=DRIVERS.filter(d=>d.status==='online').slice(0,4).map(d=>`
+    <div class="driver-row">
+      <div class="d-avatar">${d.name[0]}</div>
+      <div><div class="d-name">${d.name}</div><div class="d-car">${d.car} · ${d.plate}</div></div>
+      <div class="d-rating">⭐ ${d.rating}</div>
+      <div class="d-status"><span class="badge badge-green">~${rndInt(2,8)} min</span></div>
+    </div>`).join('');
+
+  calcFare();
+}
+
+function calcFare(){
+  const mult=parseFloat(document.getElementById('taxiType')?.value||1);
+  const dist=(3+Math.random()*8).toFixed(1);
+  const base=5000;
+  const perKm=2500;
+  const fare=Math.round((base+dist*perKm)*mult/1000)*1000;
+  if(document.getElementById('fareDisplay')) document.getElementById('fareDisplay').textContent=fmtNum(fare)+' so\'m';
+  if(document.getElementById('distDisplay')) document.getElementById('distDisplay').textContent='~'+dist+' km';
+
+  const pb=document.getElementById('priceBreakdown');
+  if(pb) pb.innerHTML=`
+    <div style="display:grid;gap:8px;font-size:13px;">
+      <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg3);border-radius:6px;"><span style="color:var(--text2)">Boshlang'ich</span><span>5,000 so'm</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg3);border-radius:6px;"><span style="color:var(--text2)">${dist} km × 2,500</span><span>${fmtNum(dist*2500)} so'm</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px;background:var(--bg3);border-radius:6px;"><span style="color:var(--text2)">Taxi turi koeffitsienti</span><span>×${mult}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:10px;background:var(--green3);border-radius:6px;border:1px solid rgba(0,230,118,0.2);"><span style="color:var(--green);font-weight:700">Jami</span><span style="color:var(--green);font-weight:800;font-size:16px">${fmtNum(fare)} so'm</span></div>
+    </div>`;
+}
+
+function submitOrder(){
+  const name=document.getElementById('custName').value;
+  const from=document.getElementById('fromAddr').value;
+  const to=document.getElementById('toAddr').value;
+  if(!name||!from||!to){showToast('⚠️ Barcha maydonlarni to\'ldiring!');return;}
+
+  const driver=DRIVERS.find(d=>d.status==='online');
+  ORDERS.unshift({
+    id:`TZ-${1200+rndInt(1,99)}`,
+    customer:name,from,to,
+    driver:driver?driver.name:'Topilmoqda...',
+    price:rndInt(15,60)*1000,
+    status:'active',
+    time:new Date().toTimeString().slice(0,5),
+  });
+  showToast(`✅ Buyurtma qabul qilindi! Haydovchi: ${driver?.name||'Topilmoqda...'}`);
+  document.getElementById('custName').value='';
+  document.getElementById('fromAddr').value='';
+  document.getElementById('toAddr').value='';
+  setTimeout(()=>switchTab('orders',document.querySelector('[onclick*="orders"]')),1500);
+}
+
+// ══════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function openModal(title,body){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');}
+
+// ══════════════════════════════════════
+//  COUNTER ANIMATION (landing)
+// ══════════════════════════════════════
+function animateCounter(id,target,suffix=''){
+  const el=document.getElementById(id);
+  if(!el) return;
+  let cur=0;
+  const step=target/60;
+  const iv=setInterval(()=>{
+    cur=Math.min(cur+step,target);
+    el.textContent=Math.floor(cur).toLocaleString()+(suffix||'');
+    if(cur>=target) clearInterval(iv);
+  },16);
+}
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    animateCounter('ctr1',2840,'+');
+    animateCounter('ctr2',142);
+    animateCounter('ctr3',48600,'+');
+    animateCounter('ctr4',14);
+  },400);
+});
+</script>
+</body>
+</html>
